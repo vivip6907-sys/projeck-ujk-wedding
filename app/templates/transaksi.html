@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Transaksi</title>
+    <style>
+        /* General styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navbar styling */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #4b2a2a;
+            color: white;
+        }
+
+        .navbar .logo img {
+            height: 50px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        .navbar a:hover {
+            color: #d4b89a;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Table styling */
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #4a2c2a;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background-color: #4b2a2a;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Logo ANG WO">
+        </div>
+        <div class="nav-links">
+            <a href="/dashboard_user">home</a>
+            <a href="/galery">galery</a>
+            <a href="/paket_wedding">paket wedding</a>
+            <a href="/pemesanan">pemesanan</a>
+            <a href="/transaksi" class="active">transaksi</a>
+            <a href="/logout">logout</a>
+        </div>
+    </nav>
+
+    <!-- Container for the transaction table -->
+    <div class="container">
+        <h2>Transaksi</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>Telepon</th>
+                    <th>Booking</th>
+                    <th>Tgl Acara</th>
+                    <th>Paket</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pemesanan in pemesanan_list %}
+                <tr>
+                    <td>{{ loop.index }}.</td>
+                    <td>{{ pemesanan.nama }}</td>
+                    <td>{{ pemesanan.telepon }}</td>
+                    <td>{{ pemesanan.tanggal_booking.strftime('%d/%m/%Y') }}</td>
+                    <td>{{ pemesanan.tanggal_acara.strftime('%d/%m/%Y') }}</td>
+                    <td>{{ pemesanan.paket }}</td>
+                    <td>Rp {{ "{:,.0f}".format(pemesanan.harga_total) }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7">Tidak ada transaksi yang ditemukan.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

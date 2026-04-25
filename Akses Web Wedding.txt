@@ -1,0 +1,12 @@
+A. Role User 
+
+	Username : heravi@gmail.com
+
+	Password : heravi12345
+
+
+B. Role Admin 
+
+	Username : admin@gmail.com
+
+	Password : admin123

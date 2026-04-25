@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Bukti Transaksi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #4b2a2a;
+        }
+        .container {
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 10px;
+            color: #4b2a2a;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #4b2a2a;
+            color: white;
+        }
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 20px;
+            color: #B8001F;
+            font-weight: bold;
+        }
+        .copyright {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #555;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            font-size: 14px;
+            color: #fff;
+            background-color: #4b2a2a;
+            text-decoration: none;
+            border-radius: 5px;
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #3a1f1f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bukti Transaksi</h1>
+        <p>Terima kasih atas pesanan Anda!</p>
+        <table>
+            <tr>
+                <th>ID Pemesanan</th>
+                <th>Nama</th>
+                <th>Alamat</th>
+                <th>Telepon</th>
+                <th>Tanggal Acara</th>
+                <th>Tanggal Booking</th>
+                <th>Paket</th>
+                <th>Harga</th>
+                <th>Payment</th>
+                <th>Bukti Transfer</th>
+                <th>Action</th>
+            </tr>
+            <tr>
+                <td>{{ pemesanan.id }}</td>
+                <td>{{ pemesanan.nama }}</td>
+                <td>{{ pemesanan.alamat }}</td>
+                <td>{{ pemesanan.telepon }}</td>
+                <td>{{ pemesanan.tanggal_acara }}</td>
+                <td>{{ pemesanan.tanggal_booking }}</td>
+                <td>{{ pemesanan.paket }}</td>
+                <td>{{ pemesanan.harga }}</td>
+                <td>{{ pemesanan.payment }}</td>
+                <td><img src="{{ url_for('static', filename='images/' + pemesanan.bukti_tf) }}" alt="Bukti Transfer" style="width: 100px;"></td>
+                <td>
+                    <a href="{{ url_for('download_pdf', pemesanan_id=pemesanan.id) }}" class="btn">Unduh Invoice</a>
+                </td>
+            </tr>
+        </table>
+        
+        <div class="footer">
+            <p>SILAHKAN KONFIRMASI KE KONTAK WA KAMI [ 087862670524 ] DENGAN MENGIRIMKAN BUKTI TRANSAKSI</p>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 Ang Wedding Organizer. Semua hak dilindungi.</p>
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="{{ url_for('dashboard_user') }}" class="btn">Kembali ke Home</a>
+        </div>
+    </div>
+</body>
+</html>

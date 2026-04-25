@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Pemesanan Paket Wedding</title>
+    <style>
+        /* Styling for the page */
+        .navbar {
+            font-family: Inria Sans;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #4b2a2a;
+        }
+        
+        .navbar a { 
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            letter-spacing: 1px;
+        }
+        
+        .navbar a:hover {
+            color: #d4b89a; 
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .form-section {
+            background-color: #e8e8e8;
+            border-radius: 8px;
+            padding: 20px;
+            max-width: 600px;
+            margin: 20px auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 15px;
+        }
+
+        .form-section h2 {
+            grid-column: span 2;
+            color: #4a2c2a;
+        }
+
+        .form-section label {
+            align-self: center;
+        }
+
+        .form-section input, .form-section textarea, .form-section select {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            width: 100%;
+        }
+
+        .form-section button {
+            grid-column: span 2;
+            background-color: #4a2c2a;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .form-section button:hover {
+            background-color: #8b5c58;
+        }
+    </style>
+    <script>
+        function updateHarga() {
+            const paketSelect = document.getElementById('paket');
+            const hargaInput = document.getElementById('harga');
+            const selectedOption = paketSelect.options[paketSelect.selectedIndex];
+        
+            if (selectedOption.value) {
+                hargaInput.value = selectedOption.getAttribute('data-harga');
+            } else {
+                hargaInput.value = '';  // Reset harga jika tidak ada paket yang dipilih
+            }
+        }
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo_new.png') }}" alt="Logo ANG Wedding Organizer">
+        </div>
+        <ul class="nav-links">
+            <li><a href="/dashboard_user">Home</a></li>
+            <li><a href="/galery">Galery</a></li>
+            <li><a href="/paket_wedding">Paket Wedding</a></li>
+            <li><a href="/pemesanan">Pemesanan</a></li>
+            <li><a href="/logout" onclick="return confirm('Apakah Anda yakin ingin logout?');">Logout</a></li>
+        </ul>
+    </nav>
+
+    <form action="/submit_order" method="post" class="form-section" enctype="multipart/form-data">
+        <h2>Pilih Tanggal Acara</h2>
+        <label for="tanggal_acara">Tanggal Acara:</label>
+        <input type="date" id="tanggal_acara" name="tanggal_acara" required>
+    
+        <h2>Data Pemesanan Pelanggan</h2>
+        <label for="nama">Nama:</label>
+        <input type="text" id="nama" name="nama" required>
+    
+        <label for="alamat">Alamat:</label>
+        <input type="text" id="alamat" name="alamat" required>
+    
+        <label for="telepon">No. Telp:</label>
+        <input type="text" id="telepon" name="telepon" required>
+    
+        <label for="tanggal_booking">Tanggal Booking:</label>
+        <input type="date" id="tanggal_booking" name="tanggal_booking" required>
+    
+        <label for="note">Catatan:</label>
+        <textarea id="note" name="note"></textarea>
+    
+        <label for="paket">Paket yang Dipilih:</label>
+        <select id="paket" name="paket" onchange="updateHarga()" required>
+            <option value="">Pilih Paket</option>
+            {% for paket in paket_list %}
+            <option value="{{ paket.id_paket }}" data-harga="{{ paket.harga }}" 
+                    {% if selected_paket and selected_paket.id_paket == paket.id_paket %}selected{% endif %}>
+                {{ paket.nama }}
+            </option>
+            {% endfor %}
+        </select>
+        <label for="harga">Harga:</label>
+        <input type="text" id="harga" name="harga" readonly value="{{ selected_paket.harga }}">
+
+        <h2>Payment</h2>
+        <label for="payment_method">Metode Pembayaran:</label>
+        <select id="payment_method" name="payment_method" required>
+            <option value="">Pilih Bank</option>
+            {% for bank in bank_list %}
+            <option value="{{ bank.id_bank }}">{{ bank.nama_bank }} - {{ bank.nomor_rekening }} - {{ bank.nama_pemilik }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="proof_of_payment">Bukti Pembayaran:</label>
+        <input type="file" id="proof_of_payment" name="proof_of_payment" accept="image/*" required>
+
+        <button type="submit">Kirim</button>
+    </form>
+    
+</body>
+</html>

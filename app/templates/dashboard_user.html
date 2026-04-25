@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANG Wedding Organizer</title>
+    <style>
+        /* Reset some default styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inria Sans;
+            background-image: url('{{ url_for('static', filename='images/dashboard_user.jpg') }}'); 
+            background-size: cover;
+            background-position: center;
+            overflow: hidden; /* Mencegah overflow */
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color:rgb(40, 28, 19);
+        }
+        
+        .navbar a { 
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            letter-spacing: 1px;
+        }
+        
+        .navbar a:hover {
+            color: #d4b89a; 
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Hero Section Styles */
+        .hero {
+            position: relative;
+            background-size: cover; /* Menjaga gambar tetap proporsional */
+            background-position: center; /* Pusatkan gambar */
+            min-height: 80vh; /* Ganti height menjadi min-height untuk responsivitas */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0; /* Menghapus margin bawah jika ada */
+        }
+
+        .hero-overlay {
+            background-color: rgba(255, 255, 255, 0.5); /* Ganti alpha agar lebih terlihat */
+            padding: 30px;
+            text-align: center;
+        }
+
+        .hero-overlay h1 {
+            font-size: 3em;
+            font-weight: bold;
+            color: rgb(40, 28, 19);
+        }
+
+        .hero-overlay h2 {
+            font-size: 1.5em;
+            color: rgb(40, 28, 19);
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo_new.png') }}" alt="Logo ANG Wedding Organizer">
+        </div>
+        <ul class="nav-links">
+            <li><a href="/dashboard_user">Home</a></li>
+            <li><a href="/galery">Galery</a></li>
+            <li><a href="/paket_wedding">Paket Wedding</a></li>
+            <li><a href="/pemesanan">Pemesanan</a></li>
+            <li><a href="/logout" onclick="return confirm('Apakah Anda yakin ingin logout?');">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay">
+            <h1>WELCOME</h1>
+            <h2>ANG WEDDING ORGANIZER</h2>
+        </div>
+    </section>
+
+</body>
+</html>

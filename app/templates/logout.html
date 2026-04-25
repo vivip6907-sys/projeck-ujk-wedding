@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Konfirmasi Logout</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #4b2a2a;
+        }
+        .container {
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 10px;
+            color: #4b2a2a;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 20px;
+            color: #B8001F;
+            font-weight: bold;
+        }
+        .copyright {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Konfirmasi Logout</h1>
+        <p>Apakah Anda yakin ingin logout?</p>
+        <div style="text-align: center;">
+            <a href="{{ url_for('logout') }}" class="btn btn-danger">Ya, Logout</a>
+            <a href="{{ url_for('home') }}" class="btn btn-secondary">Batal</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>SILAHKAN KONFIRMASI KE KONTAK WA KAMI [ 087862670524 ] DENGAN MENGIRIMKAN BUKTI TRANSAKSI</p>
+    </div>
+    <div class="copyright">
+        <p>&copy; 2024 Ang Wedding Organizer. Semua hak dilindungi.</p>
+    </div>
+</body>
+</html>

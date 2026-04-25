@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wedding Packages</title>
+    <style>
+        /* General styling */
+        body {
+            font-family: Inria Sans;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #4b2a2a;
+        }
+        
+        .navbar a { 
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            letter-spacing: 1px;
+        }
+        
+        .navbar a:hover {
+            color: #d4b89a; 
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Packages grid */
+        .packages {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+            justify-content: center;
+        }
+
+        .package {
+            background-color: #FAF0E6;
+            border-radius: 8px;
+            padding: 15px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .package:hover {
+            transform: scale(1.05);
+        }
+
+        .images-grid img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .package h3 {
+            margin: 10px 0 5px;
+            color: #5A3931;
+            font-size: 1.1em;
+        }
+
+        .package p {
+            margin: 0;
+            color: #333;
+            font-size: 0.9em;
+        }
+
+        .detail-button {
+            background-color: #5A3931;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 1em;
+        }
+
+        .detail-button:hover {
+            background-color: #BA795E;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo_new.png') }}" alt="Logo ANG Wedding Organizer">
+        </div>
+        <ul class="nav-links">
+            <li><a href="/dashboard_user">Home</a></li>
+            <li><a href="/galery">Galery</a></li>
+            <li><a href="/paket_wedding">Paket Wedding</a></li>
+            <li><a href="/pemesanan">Pemesanan</a></li>
+            <li><a href="/logout" onclick="return confirm('Apakah Anda yakin ingin logout?');">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Packages Grid -->
+    <div class="packages">
+        {% for paket_item in paket %}
+            <div class="package">
+                <div class="images-grid">
+                    <img src="{{ url_for('static', filename='images/' + paket_item.foto) }}" 
+                         alt="Foto Paket" class="package-image">
+                </div>
+                <a href="{{ url_for('paket_detail', id_paket=paket_item.id_paket) }}" class="detail-button">Detail</a>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

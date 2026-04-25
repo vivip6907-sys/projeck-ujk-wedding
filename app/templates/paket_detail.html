@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Detail Paket Wedding</title>
+    <style>
+        /* Gaya umum */
+        body {
+            font-family: Inria Sans;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #4b2a2a;
+        }
+        
+        .navbar a { 
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            letter-spacing: 1px;
+        }
+        
+        .navbar a:hover {
+            color: #d4b89a; 
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Tampilan detail */
+        .detail-container {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            justify-content: center;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .main-image {
+            width: 50%;
+            max-width: 300px; /* Maksimal lebar gambar */
+            border-radius: 8px;
+        }
+
+        .info-section {
+            background-color: #EAEAEA;
+            padding: 20px;
+            border-radius: 8px;
+            width: 50%; /* Mengatur lebar informasi menjadi 50% */
+            display: flex;
+            flex-direction: column;
+            gap: 15px; /* Jarak antar item */
+        }
+
+        .info-section h2 {
+            margin-top: 0;
+        }
+
+        .price {
+            font-size: 1.5em;
+            color: #5A3931;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #5A3931;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        button:hover {
+            background-color: #BA795E;
+        }
+
+        /* Gaya responsif */
+        @media (max-width: 768px) {
+            .detail-container {
+                flex-direction: column; /* Tetap pada satu kolom */
+            }
+            .main-image {
+                width: 100%; /* Gambar mengisi 100% lebar */
+            }
+            .info-section {
+                width: 90%; /* Membuat info section lebih lebar di perangkat kecil */
+            }
+        }
+
+        .no-bullets {
+            list-style-type: none;
+            padding-left: 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo_new.png') }}" alt="Logo ANG Wedding Organizer">
+        </div>
+        <ul class="nav-links">
+            <li><a href="/dashboard_user">Home</a></li>
+            <li><a href="/galery">Galery</a></li>
+            <li><a href="/paket_wedding">Paket Wedding</a></li>
+            <li><a href="/pemesanan">Pemesanan</a></li>
+            <li><a href="/logout" onclick="return confirm('Apakah Anda yakin ingin logout?');">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="detail-container">
+        <img src="{{ url_for('static', filename='images/' + paket.foto) }}" alt="{{ paket.nama }}" class="main-image">
+        <div class="info-section">
+            <h2>{{ paket.nama }}</h2>
+            <td>
+                <ul class="no-bullets">
+                    {% for item in paket.deskripsi.splitlines() %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </td>
+            <div class="price">Rp {{ "{:,.0f}".format(paket.harga) }}</div>
+            <a href="{{ url_for('pemesanan') }}">
+                <button>Pesan Paket</button>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
